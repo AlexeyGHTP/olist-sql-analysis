@@ -509,18 +509,7 @@ CREATE UNIQUE INDEX ON mv_lorenz (seller_id);
 
 COMMENT ON MATERIALIZED VIEW mv_lorenz IS 'Кривая Лоренца: накопленные доли продавцов и выручки';
 
-
-REFRESH MATERIALIZED VIEW CONCURRENTLY mv_cohort_retention;
-REFRESH MATERIALIZED VIEW CONCURRENTLY mv_revenue_anomalies;
-REFRESH MATERIALIZED VIEW CONCURRENTLY mv_delivery_score;
-REFRESH MATERIALIZED VIEW CONCURRENTLY mv_delivery_low_score_category;
-REFRESH MATERIALIZED VIEW CONCURRENTLY mv_abc_xyz;
-REFRESH MATERIALIZED VIEW CONCURRENTLY mv_product_pairs;
-REFRESH MATERIALIZED VIEW CONCURRENTLY mv_product_pairs_top_ten;
-REFRESH MATERIALIZED VIEW CONCURRENTLY mv_delivery_time_dest;
-REFRESH MATERIALIZED VIEW CONCURRENTLY mv_lorenz;
-
-
+-- После изменения данных используйте CALL public.refresh_olist_reports().
 SELECT matviewname,
        pg_size_pretty(pg_total_relation_size(format('%I', matviewname)::regclass)) AS size
 FROM pg_matviews
