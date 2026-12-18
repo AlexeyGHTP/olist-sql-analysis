@@ -50,7 +50,7 @@ CALL public.refresh_olist_reports();
 
 `refresh_olist_reports` выполняет `REFRESH MATERIALIZED VIEW CONCURRENTLY`, поэтому отчёты можно читать во время обновления. Для вызова нужны права на обновление всех представлений. При первом создании PostgreSQL сразу заполняет их данными.
 
-![Создание процедур](sql/setup/procedures.sql)
+[Создание процедур](sql/setup/procedures.sql)
 
 ---
 
