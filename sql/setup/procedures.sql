@@ -1,4 +1,3 @@
--- Представления уже заполнены при создании. Обновляем их после изменения данных.
 CREATE OR REPLACE PROCEDURE public.refresh_olist_reports()
 LANGUAGE plpgsql
 AS $$
