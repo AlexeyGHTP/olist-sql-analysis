@@ -15,7 +15,6 @@ BEGIN
 END;
 $$;
 
--- Обе даты включены. В выручку входит только стоимость товаров.
 CREATE OR REPLACE PROCEDURE public.sales_summary(
     IN p_start date,
     IN p_end date,
@@ -30,7 +29,6 @@ BEGIN
             USING ERRCODE = '22023';
     END IF;
 
-    -- В одном заказе может быть несколько товарных позиций.
     SELECT COUNT(DISTINCT o.order_id), COALESCE(SUM(i.price), 0)
     INTO order_count, revenue
     FROM public.orders o
